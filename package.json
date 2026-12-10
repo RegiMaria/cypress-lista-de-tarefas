@@ -1,0 +1,24 @@
+{
+  "name": "projeto-cypress",
+  "version": "1.0.0",
+  "description": "Projeto prático focado em *Auomação de testes funcionais E2E* para estudo de cypress sobre uma aplicação web\r em python (flask), estruturado coma  metedologia *Spec-driven Development* Desenvo,vimento orintado a especificações\r da **IDE Kiro**",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RegiMaria/cypress-lista-de-tarefas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RegiMaria/cypress-lista-de-tarefas/issues"
+  },
+  "homepage": "https://github.com/RegiMaria/cypress-lista-de-tarefas#readme",
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}
