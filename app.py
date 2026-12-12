@@ -105,6 +105,40 @@ def create_task_endpoint():
     return jsonify(task), 201
 
 
+@app.route('/tasks/<task_id>', methods=['DELETE'])
+def delete_task_endpoint(task_id):
+    """
+    Delete a task via DELETE request.
+    
+    Expects task_id in the URL path.
+    Returns 200 OK with success message if task was deleted.
+    Returns 404 Not Found if task doesn't exist.
+    
+    Validates: Requirements 4.1, 4.2, 4.4, 6.3, 6.4
+    """
+    # Try to delete the task
+    success = delete_task(task_id)
+    
+    if success:
+        return jsonify({'message': 'Tarefa excluída com sucesso'}), 200
+    else:
+        return jsonify({'error': 'Tarefa não encontrada'}), 404
+
+
+@app.route('/tasks', methods=['GET'])
+def get_tasks_endpoint():
+    """
+    List all tasks via GET request.
+    
+    Returns all tasks in the system or an empty array if none exist.
+    Returns 200 OK with JSON array of tasks.
+    
+    Validates: Requirements 3.1, 3.2, 3.4, 6.2, 6.4
+    """
+    tasks_list = get_all_tasks()
+    return jsonify(tasks_list), 200
+
+
 @app.route('/')
 def index():
     """Serve the main HTML page"""
