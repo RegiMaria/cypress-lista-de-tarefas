@@ -6,6 +6,7 @@ Educational project demonstrating Flask REST API with CORS support
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 import uuid
+import copy
 
 # Initialize Flask application
 app = Flask(__name__, static_folder='static')
@@ -41,15 +42,15 @@ def get_all_tasks() -> list:
     """
     Retrieve all tasks from the system.
     
-    Returns a copy of the tasks list to prevent accidental modifications
-    to the original data structure.
+    Returns a deep copy of the tasks list to prevent accidental modifications
+    to the original data structure or the task objects within it.
     
     Returns:
-        list: A copy of the tasks list containing all task dictionaries
+        list: A deep copy of the tasks list containing all task dictionaries
         
     Validates: Requirement 3.2
     """
-    return tasks.copy()
+    return copy.deepcopy(tasks)
 
 
 def delete_task(task_id: str) -> bool:
@@ -83,6 +84,25 @@ def find_task_by_id(task_id: str) -> dict | None:
         if task['id'] == task_id:
             return task
     return None
+
+
+@app.route('/tasks', methods=['POST'])
+def create_task_endpoint():
+    """
+    Create a new task via POST request.
+    
+    Expects JSON body with 'title' field.
+    Returns 201 Created with the new task object.
+    
+    Validates: Requirements 1.1, 1.2, 6.1, 6.4
+    """
+    data = request.get_json()
+    title = data.get('title', '')
+    
+    # Create the task
+    task = create_task(title)
+    
+    return jsonify(task), 201
 
 
 @app.route('/')
