@@ -50,8 +50,8 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - Retornar None se não encontrada
     - _Requirements: 4.4_
 
-- [ ] 3. Implementar endpoint POST /tasks (criar tarefa)
-  - [-] 3.1 Criar rota Flask POST /tasks
+- [x] 3. Implementar endpoint POST /tasks (criar tarefa)
+  - [x] 3.1 Criar rota Flask POST /tasks
     - Extrair JSON do request body
     - Chamar `create_task()` com o título fornecido
     - Retornar JSON com status 201 Created
@@ -64,13 +64,13 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - _Requirements: 6.4_
 
 - [ ] 4. Implementar endpoints GET e DELETE
-  - [~] 4.1 Criar rota Flask GET /tasks
+  - [-] 4.1 Criar rota Flask GET /tasks
     - Chamar `get_all_tasks()`
     - Retornar JSON array com status 200 OK
     - Retornar array vazio se não houver tarefas
     - _Requirements: 3.1, 3.2, 3.4, 6.2, 6.4_
   
-  - [~] 4.2 Criar rota Flask DELETE /tasks/<task_id>
+  - [-] 4.2 Criar rota Flask DELETE /tasks/<task_id>
     - Capturar task_id da URL
     - Chamar `delete_task(task_id)`
     - Retornar 200 OK com mensagem de sucesso se removido

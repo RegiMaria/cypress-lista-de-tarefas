@@ -113,6 +113,11 @@
         "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
         "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
         "timestamp": 1797034643531
+      },
+      {
+        "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
+        "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
+        "timestamp": 1797035234119
       }
     ],
     "4.1 Criar rota Flask GET /tasks": [
@@ -120,6 +125,11 @@
         "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
         "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
         "timestamp": 1797032636816
+      },
+      {
+        "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
+        "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
+        "timestamp": 1797035238445
       }
     ],
     "4.2 Criar rota Flask DELETE /tasks/<task_id>": [
@@ -127,6 +137,11 @@
         "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
         "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
         "timestamp": 1797032637076
+      },
+      {
+        "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
+        "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
+        "timestamp": 1797035239001
       }
     ],
     "5. Checkpoint - Backend API funcional": [
@@ -295,6 +310,13 @@
         "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
         "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
         "timestamp": 1797034637426
+      }
+    ],
+    "3. Implementar endpoint POST /tasks (criar tarefa)": [
+      {
+        "executionId": "a245b868-b0dd-4f41-8965-6f58be085f18",
+        "chatSessionId": "sess_41ef860a-fcdf-42db-8eeb-98e793d72eee",
+        "timestamp": 1797035234543
       }
     ]
   }
