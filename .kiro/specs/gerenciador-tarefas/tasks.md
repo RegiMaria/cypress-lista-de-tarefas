@@ -24,34 +24,34 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
   - Criar arquivo `.gitignore` para Python e Node.js
   - _Requirements: 6.5_
 
-- [ ] 2. Implementar camada de dados em memória
-  - [-] 2.1 Criar estrutura de dados global para armazenar tarefas (lista de dicionários)
+- [x] 2. Implementar camada de dados em memória
+  - [x] 2.1 Criar estrutura de dados global para armazenar tarefas (lista de dicionários)
     - Implementar variável global `tasks = []` em app.py
     - _Requirements: 1.1_
   
-  - [-] 2.2 Implementar função `create_task(title: str) -> dict`
+  - [x] 2.2 Implementar função `create_task(title: str) -> dict`
     - Gerar UUID v4 único usando biblioteca uuid
     - Retornar dicionário com campos `id` e `title`
     - Adicionar tarefa à lista global
     - _Requirements: 1.1, 1.4_
   
-  - [-] 2.3 Implementar função `get_all_tasks() -> list`
+  - [x] 2.3 Implementar função `get_all_tasks() -> list`
     - Retornar cópia da lista de tarefas
     - _Requirements: 3.2_
   
-  - [-] 2.4 Implementar função `delete_task(task_id: str) -> bool`
+  - [x] 2.4 Implementar função `delete_task(task_id: str) -> bool`
     - Buscar tarefa por ID na lista
     - Remover tarefa se encontrada
     - Retornar True se removido, False se não encontrado
     - _Requirements: 4.1_
   
-  - [-] 2.5 Implementar função `find_task_by_id(task_id: str) -> dict | None`
+  - [x] 2.5 Implementar função `find_task_by_id(task_id: str) -> dict | None`
     - Buscar e retornar tarefa com ID correspondente
     - Retornar None se não encontrada
     - _Requirements: 4.4_
 
 - [ ] 3. Implementar endpoint POST /tasks (criar tarefa)
-  - [~] 3.1 Criar rota Flask POST /tasks
+  - [-] 3.1 Criar rota Flask POST /tasks
     - Extrair JSON do request body
     - Chamar `create_task()` com o título fornecido
     - Retornar JSON com status 201 Created
