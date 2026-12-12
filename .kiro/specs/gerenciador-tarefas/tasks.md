@@ -15,7 +15,7 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
 
 ## Tasks
 
-- [ ] 1. Setup do ambiente e estrutura inicial do projeto
+- [x] 1. Setup do ambiente e estrutura inicial do projeto
   - Criar estrutura de diretórios conforme design (static/, static/js/, static/css/, tests/)
   - Criar arquivo `requirements.txt` com Flask e Flask-CORS
   - Criar `package.json` com Cypress como dependência de desenvolvimento
@@ -25,33 +25,33 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
   - _Requirements: 6.5_
 
 - [ ] 2. Implementar camada de dados em memória
-  - [ ] 2.1 Criar estrutura de dados global para armazenar tarefas (lista de dicionários)
+  - [-] 2.1 Criar estrutura de dados global para armazenar tarefas (lista de dicionários)
     - Implementar variável global `tasks = []` em app.py
     - _Requirements: 1.1_
   
-  - [ ] 2.2 Implementar função `create_task(title: str) -> dict`
+  - [-] 2.2 Implementar função `create_task(title: str) -> dict`
     - Gerar UUID v4 único usando biblioteca uuid
     - Retornar dicionário com campos `id` e `title`
     - Adicionar tarefa à lista global
     - _Requirements: 1.1, 1.4_
   
-  - [ ] 2.3 Implementar função `get_all_tasks() -> list`
+  - [-] 2.3 Implementar função `get_all_tasks() -> list`
     - Retornar cópia da lista de tarefas
     - _Requirements: 3.2_
   
-  - [ ] 2.4 Implementar função `delete_task(task_id: str) -> bool`
+  - [-] 2.4 Implementar função `delete_task(task_id: str) -> bool`
     - Buscar tarefa por ID na lista
     - Remover tarefa se encontrada
     - Retornar True se removido, False se não encontrado
     - _Requirements: 4.1_
   
-  - [ ] 2.5 Implementar função `find_task_by_id(task_id: str) -> dict | None`
+  - [-] 2.5 Implementar função `find_task_by_id(task_id: str) -> dict | None`
     - Buscar e retornar tarefa com ID correspondente
     - Retornar None se não encontrada
     - _Requirements: 4.4_
 
 - [ ] 3. Implementar endpoint POST /tasks (criar tarefa)
-  - [ ] 3.1 Criar rota Flask POST /tasks
+  - [~] 3.1 Criar rota Flask POST /tasks
     - Extrair JSON do request body
     - Chamar `create_task()` com o título fornecido
     - Retornar JSON com status 201 Created
@@ -64,27 +64,27 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - _Requirements: 6.4_
 
 - [ ] 4. Implementar endpoints GET e DELETE
-  - [ ] 4.1 Criar rota Flask GET /tasks
+  - [~] 4.1 Criar rota Flask GET /tasks
     - Chamar `get_all_tasks()`
     - Retornar JSON array com status 200 OK
     - Retornar array vazio se não houver tarefas
     - _Requirements: 3.1, 3.2, 3.4, 6.2, 6.4_
   
-  - [ ] 4.2 Criar rota Flask DELETE /tasks/<task_id>
+  - [~] 4.2 Criar rota Flask DELETE /tasks/<task_id>
     - Capturar task_id da URL
     - Chamar `delete_task(task_id)`
     - Retornar 200 OK com mensagem de sucesso se removido
     - Retornar 404 Not Found se tarefa não existir
     - _Requirements: 4.1, 4.2, 4.4, 6.3, 6.4_
 
-- [ ] 5. Checkpoint - Backend API funcional
+- [~] 5. Checkpoint - Backend API funcional
   - Testar manualmente os três endpoints usando curl ou Postman
   - Verificar que POST cria tarefas, GET lista, DELETE remove
   - Verificar que IDs gerados são UUIDs válidos
   - Ensure all basic API operations work, ask the user if questions arise.
 
 - [ ] 6. Criar interface HTML estática
-  - [ ] 6.1 Criar arquivo `static/index.html` com estrutura semântica
+  - [~] 6.1 Criar arquivo `static/index.html` com estrutura semântica
     - Adicionar elemento `<main>` com classe container
     - Criar `<h1>` com título "Gerenciador de Tarefas"
     - Criar `<form id="task-form">` com input text e botão submit
@@ -92,7 +92,7 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - Criar `<ul id="task-list">` vazio para lista de tarefas
     - _Requirements: 5.1, 5.2_
   
-  - [ ] 6.2 Criar arquivo `static/css/styles.css` com estilos básicos
+  - [~] 6.2 Criar arquivo `static/css/styles.css` com estilos básicos
     - Estilizar container, form, input, buttons
     - Definir classes para mensagens de sucesso e erro
     - Adicionar classe `.hidden` com `display: none`
@@ -100,51 +100,51 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - Incluir estados hover e focus para acessibilidade
     - _Requirements: 5.1, 5.2, 5.3_
   
-  - [ ] 6.3 Configurar Flask para servir arquivos estáticos
+  - [~] 6.3 Configurar Flask para servir arquivos estáticos
     - Criar rota raiz `/` que retorna `static/index.html`
     - Configurar pasta static no Flask app
     - _Requirements: 5.1_
 
 - [ ] 7. Implementar lógica JavaScript do frontend
-  - [ ] 7.1 Criar arquivo `static/js/app.js` com inicialização
+  - [~] 7.1 Criar arquivo `static/js/app.js` com inicialização
     - Adicionar listener `DOMContentLoaded`
     - Definir constante `API_BASE_URL = 'http://localhost:5000'`
     - Chamar função `loadTasks()` na inicialização
     - Configurar event listener para submit do formulário
     - _Requirements: 3.1, 6.4_
   
-  - [ ] 7.2 Implementar função `fetchTasks()` para listar tarefas
+  - [~] 7.2 Implementar função `fetchTasks()` para listar tarefas
     - Fazer GET request para `/tasks`
     - Retornar array de tarefas parseado do JSON
     - Tratar erros de rede com try/catch
     - _Requirements: 3.1, 3.2_
   
-  - [ ] 7.3 Implementar função `createTask(title)` para criar tarefa
+  - [~] 7.3 Implementar função `createTask(title)` para criar tarefa
     - Fazer POST request para `/tasks` com JSON `{title: ...}`
     - Retornar objeto tarefa criada
     - Tratar erros HTTP (status != 2xx)
     - _Requirements: 1.1, 1.2_
   
-  - [ ] 7.4 Implementar função `deleteTask(id)` para excluir tarefa
+  - [~] 7.4 Implementar função `deleteTask(id)` para excluir tarefa
     - Fazer DELETE request para `/tasks/{id}`
     - Retornar boolean indicando sucesso
     - Tratar erro 404 (tarefa não encontrada)
     - _Requirements: 4.1, 4.2, 4.4_
   
-  - [ ] 7.5 Implementar função `renderTask(task)` para exibir tarefa na DOM
+  - [~] 7.5 Implementar função `renderTask(task)` para exibir tarefa na DOM
     - Criar elemento `<li>` com data-id
     - Adicionar `<span>` com título da tarefa
     - Adicionar botão "Excluir" com event listener
     - Anexar elemento à lista `#task-list`
     - _Requirements: 1.3, 3.3, 5.3_
   
-  - [ ] 7.6 Implementar função `showMessage(text, type)` para feedback visual
+  - [~] 7.6 Implementar função `showMessage(text, type)` para feedback visual
     - Exibir mensagem no elemento `#message`
     - Aplicar classe CSS baseada no tipo (success/error)
     - Auto-ocultar mensagem após 3 segundos
     - _Requirements: 2.3, 4.5, 5.4_
   
-  - [ ] 7.7 Implementar handler `handleSubmit()` para criação de tarefa
+  - [~] 7.7 Implementar handler `handleSubmit()` para criação de tarefa
     - Prevenir comportamento padrão do form
     - Capturar valor do input
     - Chamar `createTask()` com título
@@ -153,7 +153,7 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - Tratar erros e exibir mensagem apropriada
     - _Requirements: 1.3, 2.3, 5.5_
   
-  - [ ] 7.8 Implementar handler `handleDelete(id)` para exclusão de tarefa
+  - [~] 7.8 Implementar handler `handleDelete(id)` para exclusão de tarefa
     - Chamar `deleteTask(id)`
     - Remover elemento da DOM se sucesso
     - Mostrar mensagem de feedback
@@ -161,7 +161,7 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - _Requirements: 4.3, 4.5, 5.5_
 
 - [ ] 8. Implementar validação de entrada
-  - [ ] 8.1 Criar função `validate_title(title: str) -> tuple[bool, str]` no backend
+  - [~] 8.1 Criar função `validate_title(title: str) -> tuple[bool, str]` no backend
     - Verificar se título não é None
     - Verificar se título não é string vazia
     - Verificar se título não contém apenas whitespace usando `.strip()`
@@ -169,20 +169,20 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - Retornar tupla `(False, "mensagem de erro")` se inválido
     - _Requirements: 2.1, 2.4_
   
-  - [ ] 8.2 Integrar validação no endpoint POST /tasks
+  - [~] 8.2 Integrar validação no endpoint POST /tasks
     - Chamar `validate_title()` antes de criar tarefa
     - Retornar status 400 Bad Request se inválido
     - Incluir mensagem de erro da validação no JSON de resposta
     - _Requirements: 2.1, 2.2_
   
-  - [ ] 8.3 Implementar validação local no frontend JavaScript
+  - [~] 8.3 Implementar validação local no frontend JavaScript
     - Criar função `validateInput(title)` que checa `.trim().length > 0`
     - Chamar validação antes de fazer POST ao backend
     - Exibir mensagem de erro local se inválido
     - Prevenir envio de requisição se entrada inválida
     - _Requirements: 2.3_
 
-- [ ] 9. Checkpoint - Aplicação completa funcionando
+- [~] 9. Checkpoint - Aplicação completa funcionando
   - Testar fluxo completo: criar, listar, excluir tarefas via interface
   - Verificar validação: tentar criar tarefa vazia/apenas espaços
   - Verificar tratamento de erros: tentar excluir tarefa inexistente
@@ -190,20 +190,20 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
   - Ensure all features work end-to-end, ask the user if questions arise.
 
 - [ ] 10. Setup de testes Cypress
-  - [ ] 10.1 Configurar Cypress no projeto
+  - [~] 10.1 Configurar Cypress no projeto
     - Criar arquivo `cypress.config.js` com baseUrl e configurações
     - Criar estrutura de pastas cypress/e2e/, cypress/fixtures/, cypress/support/
     - Configurar viewport, video, e screenshot settings
     - _Requirements: testing infrastructure_
   
-  - [ ] 10.2 Criar comandos customizados Cypress
+  - [~] 10.2 Criar comandos customizados Cypress
     - Implementar comando `cy.createTask(title)` para criar tarefa via API
     - Implementar comando `cy.resetBackend()` para limpar estado
     - Implementar comando `cy.checkMessage(text, type)` para verificar mensagens
     - Adicionar comandos em `cypress/support/commands.js`
     - _Requirements: testing utilities_
   
-  - [ ] 10.3 Implementar endpoint auxiliar DELETE /reset-for-testing no backend
+  - [~] 10.3 Implementar endpoint auxiliar DELETE /reset-for-testing no backend
     - Criar rota que limpa a lista de tarefas
     - Usar apenas em ambiente de teste (verificar flag ou env var)
     - Retornar 200 OK após limpar
@@ -325,7 +325,7 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
     - Testar casos específicos: "", "   ", "\t", "\n", "\t\n  "
     - _Requirements: 2.4_
 
-- [ ] 13. Final checkpoint - Sistema completo com testes
+- [~] 13. Final checkpoint - Sistema completo com testes
   - Executar todos os testes Cypress em modo headless
   - Verificar que todos os 12 property tests passam (100+ iterações cada)
   - Verificar que todos os example tests passam
@@ -333,19 +333,19 @@ Cada task é autocontida e pode ser validada individualmente antes de prosseguir
   - Ensure all tests pass and application is fully functional, ask the user if questions arise.
 
 - [ ] 14. Documentação e refinamentos finais
-  - [ ] 14.1 Atualizar README.md com instruções de instalação e uso
+  - [~] 14.1 Atualizar README.md com instruções de instalação e uso
     - Adicionar seção de pré-requisitos (Python 3.11+, Node.js)
     - Documentar comandos de setup (pip install, npm install)
     - Documentar como executar o servidor (python app.py)
     - Documentar como executar testes (npx cypress run)
     - Incluir screenshots da interface (opcional)
   
-  - [ ] 14.2 Adicionar comentários e docstrings no código
+  - [~] 14.2 Adicionar comentários e docstrings no código
     - Adicionar docstrings em funções Python
     - Adicionar JSDoc comments em funções JavaScript principais
     - Documentar formato de dados esperados nas APIs
   
-  - [ ] 14.3 Revisão de segurança e boas práticas
+  - [~] 14.3 Revisão de segurança e boas práticas
     - Verificar que endpoint de reset está protegido (apenas em teste)
     - Adicionar validação de tipos no backend
     - Verificar sanitização de entrada (prevenção de XSS)
